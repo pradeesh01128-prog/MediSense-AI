@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if ID is valid to guard against poisoning
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Standalone entity validation functions
+    function isValidUser(data) {
+      return data.keys().hasAll(['id', 'name', 'email'])
+        && data.id == request.auth.uid
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 256
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 256;
+    }
+
+    function isValidMedicine(data) {
+      return data.keys().hasAll(['id', 'name', 'dosage', 'frequency', 'timeOfDay'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 256
+        && data.dosage is string && data.dosage.size() > 0 && data.dosage.size() <= 128
+        && data.frequency is string && data.frequency.size() <= 64
+        && data.timeOfDay is list && data.timeOfDay.size() <= 10;
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll(['id', 'doctorId', 'doctorName', 'date', 'time', 'status'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.doctorId is string && data.doctorId.size() <= 128
+        && data.doctorName is string && data.doctorName.size() <= 256
+        && data.date is string && data.date.size() <= 64
+        && data.time is string && data.time.size() <= 64
+        && data.status is string && data.status.size() <= 64;
+    }
+
+    function isValidVitals(data) {
+      return data.keys().hasAll(['id', 'timestamp'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.timestamp is string && data.timestamp.size() <= 64;
+    }
+
+    function isValidSymptomReport(data) {
+      return data.keys().hasAll(['id', 'timestamp', 'freeText'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.timestamp is string && data.timestamp.size() <= 64
+        && data.freeText is string && data.freeText.size() <= 10000;
+    }
+
+    function isValidChatMessage(data) {
+      return data.keys().hasAll(['id', 'role', 'text', 'timestamp'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.role is string && (data.role == 'user' || data.role == 'model')
+        && data.text is string && data.text.size() <= 20000
+        && data.timestamp is string && data.timestamp.size() <= 64;
+    }
+
+    function isValidTaskStates(data) {
+      return data.keys().hasAll(['taskMedTaken', 'taskHydration', 'taskSymptomLogged'])
+        && data.taskMedTaken is bool
+        && data.taskHydration is bool
+        && data.taskSymptomLogged is bool;
+    }
+
+    // Match rules
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidUser(request.resource.data);
+      allow delete: if isOwner(userId);
+
+      match /medicines/{medicineId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(medicineId) && isValidMedicine(request.resource.data);
+        allow delete: if isOwner(userId) && isValidId(medicineId);
+      }
+
+      match /appointments/{appointmentId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(appointmentId) && isValidAppointment(request.resource.data);
+        allow delete: if isOwner(userId) && isValidId(appointmentId);
+      }
+
+      match /vitals/{vitalId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(vitalId) && isValidVitals(request.resource.data);
+        allow delete: if isOwner(userId) && isValidId(vitalId);
+      }
+
+      match /reports/{reportId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(reportId) && isValidSymptomReport(request.resource.data);
+        allow delete: if isOwner(userId) && isValidId(reportId);
+      }
+
+      match /chatHistory/{messageId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(messageId) && isValidChatMessage(request.resource.data);
+        allow delete: if isOwner(userId) && isValidId(messageId);
+      }
+
+      match /taskStates/{docId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(docId) && isValidTaskStates(request.resource.data);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+    }
+  }
+}

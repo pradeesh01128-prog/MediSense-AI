@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile settings and metrics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "gender": { "type": "string" },
+        "bloodType": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "weight": { "type": "number" },
+        "height": { "type": "string" },
+        "allergies": { "type": "array" },
+        "chronicConditions": { "type": "array" },
+        "vaccinations": { "type": "array" }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "MedicineEntry": {
+      "title": "MedicineEntry",
+      "description": "Medicine reminders and adherence",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "dosage": { "type": "string" },
+        "frequency": { "type": "string" },
+        "timeOfDay": { "type": "array" },
+        "foodRelation": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "adherence": { "type": "object" }
+      },
+      "required": ["id", "name", "dosage", "frequency", "timeOfDay"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Booked clinical appointments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "doctorSpecialty": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "consultationType": { "type": "string" }
+      },
+      "required": ["id", "doctorId", "doctorName", "date", "time", "status"]
+    },
+    "VitalsReading": {
+      "title": "VitalsReading",
+      "description": "Tracked patient vitals",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "temp": { "type": "number" },
+        "heartRate": { "type": "number" },
+        "bpSystolic": { "type": "number" },
+        "bpDiastolic": { "type": "number" },
+        "spo2": { "type": "number" },
+        "bloodSugar": { "type": "number" },
+        "weight": { "type": "number" }
+      },
+      "required": ["id", "timestamp"]
+    },
+    "SymptomReport": {
+      "title": "SymptomReport",
+      "description": "Symptom checker analysis report",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "freeText": { "type": "string" },
+        "bodyLocation": { "type": "string" },
+        "bodySide": { "type": "string" },
+        "painScale": { "type": "number" },
+        "duration": { "type": "string" },
+        "vitals": { "type": "object" },
+        "analysis": { "type": "object" }
+      },
+      "required": ["id", "timestamp", "freeText"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Conversation message in the chatbot",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "role": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "role", "text", "timestamp"]
+    },
+    "TaskStates": {
+      "title": "TaskStates",
+      "description": "Daily checkbox task state",
+      "type": "object",
+      "properties": {
+        "taskMedTaken": { "type": "boolean" },
+        "taskHydration": { "type": "boolean" },
+        "taskSymptomLogged": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    },
+    "users/{userId}/medicines/{medicineId}": {
+      "schema": "MedicineEntry",
+      "description": "User's medicine adherence logs"
+    },
+    "users/{userId}/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "User's upcoming or past appointments"
+    },
+    "users/{userId}/vitals/{vitalId}": {
+      "schema": "VitalsReading",
+      "description": "User's vital health metrics logs"
+    },
+    "users/{userId}/reports/{reportId}": {
+      "schema": "SymptomReport",
+      "description": "User's generated symptom analyses"
+    },
+    "users/{userId}/chatHistory/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "User's interaction logs with the medical chatbot"
+    },
+    "users/{userId}/taskStates/daily": {
+      "schema": "TaskStates",
+      "description": "User's daily checkout progress"
+    }
+  }
+}

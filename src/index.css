@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --radius-2xl: 20px;
+  --radius-xl: 12px;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+  25% {
+    transform: scale(1.03);
+    opacity: 0.25;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+  55% {
+    transform: scale(1.02);
+    opacity: 0.2;
+  }
+}
+
+@keyframes dna-wave {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.animate-dna {
+  animation: dna-wave 8s ease-in-out infinite;
+}
+
+/* Custom glass styling */
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Auto-adapt elements to Immersive UI in Dark Mode */
+.dark {
+  /* Dynamic Background Override */
+  --bg-slate-900-override: rgba(15, 23, 42, 0.4);
+  --border-white-05: rgba(255, 255, 255, 0.05);
+
+  /* Force glassmorphism onto dark cards */
+  .dark\:bg-slate-900,
+  .bg-slate-900,
+  [class*="dark:bg-slate-900"] {
+    background-color: var(--bg-slate-900-override) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+  }
+
+  /* Force thin borders */
+  .dark\:border-slate-800,
+  .border-slate-800,
+  .dark\:border-slate-850,
+  .border-slate-850,
+  [class*="dark:border-slate-800"],
+  [class*="dark:border-slate-850"] {
+    border-color: var(--border-white-05) !important;
+  }
+
+  /* Refined high-tech interactive inputs */
+  input, select, textarea {
+    background-color: rgba(2, 6, 23, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    color: #f1f5f9 !important;
+    backdrop-filter: blur(8px) !important;
+    transition: all 0.2s ease-in-out !important;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #22d3ee !important;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.15) !important;
+  }
+
+  /* Styled buttons with immersive gradients */
+  .bg-sky-500,
+  .bg-gradient-to-r.from-sky-500.to-cyan-500 {
+    background: linear-gradient(135deg, #22d3ee 0%, #2563eb 100%) !important;
+    box-shadow: 0 4px 20px rgba(6, 182, 212, 0.15) !important;
+  }
+}
+
+/* Scrollbar tweaks */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* High contrast medical focus */
+.medical-glow {
+  box-shadow: 0 0 40px -10px rgba(14, 165, 233, 0.3);
+}
+
+.emergency-glow {
+  box-shadow: 0 0 30px -5px rgba(239, 68, 68, 0.4);
+}

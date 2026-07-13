@@ -1,0 +1,6 @@
+{
+  "name": "MediSense AI: Symptom Checker",
+  "description": "A premium symptom evaluator and health dashboard integrated with Gemini AI, localized for Tamil Nadu, India, featuring body map selectors, medicine trackers, Tamil Nadu doctor directories, and regional 108 emergency triage protocols.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
